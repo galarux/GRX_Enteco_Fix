@@ -3,7 +3,7 @@ id: 00008
 titulo: "CRM: pasar a su empresa las interacciones grabadas a una persona (Pharma y Manviel), con el nombre de la persona en la descripción"
 repo: GRX_Enteco_Fix
 rama: master
-estado: en pruebas
+estado: desplegado
 modo: conversada
 creado: 2026-12-02
 modificado: 2026-12-02
@@ -76,12 +76,15 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - Decidido por Daniel el 02-12-2026: se traspasan las 46, no solo las 31 de Joss, porque la regla vale para todos los comerciales.
 
 ## Desviaciones del plan
-(Claude Code) Qué se hizo distinto de lo previsto y por qué.
+- Producción se publicó por el canal dev, como la 00007: el canal admin pide una credencial de Windows del servidor que no está en `_publicacion` y el paso de Dev a Global no está ensayado.
+- El Excel de resultado no se revisó: el navegador de la sesión no guarda la descarga. Se comprobó con el mensaje final y con SQL antes y después.
+- El mensaje final dice «traspasadas» también con Simular; queda así porque el proceso ya está ejecutado.
 
 ## Resultado
 - `TraspasarInteraccionesAEmpresa(Simular)` en la `Codeunit 50089 "GRX Main"`, con `RecorrerInteraccionesAPersona` (dos pasadas: cuenta y luego anota y graba si no hay nada que revisar), `AnotarInteraccionesSinEmpresa` y `ClaveInteraccion`. El `Report 50025 "GRX Fix"` lo llama en `OnPreReport`. Sin objetos ni campos nuevos. Versión 26.12.2.1.
 - Excel: una fila por interacción con tabla, «Mov. N · fecha · vendedor», «Contacto / Descripción», contacto y descripción anteriores y nuevos, y resultado («Traspasada», «Se traspasaría», «Revisar: …», «Sin empresa, no se toca»); al final, una fila de total.
 - Probado en BC25_DESARROLLO el 02-12-2026 (pruebas 1 a 5): Simular sin cambios en SQL; ejecución en Manviel 34 y en Pharma 4 (la copia no tiene las de Pedro de octubre y noviembre), 2 sin empresa sin tocar; después, 0 interacciones a persona con empresa y los mismos movimientos (208 y 220); MARGAFRIQUE muestra la visita del 22-07-2026 «Visita presencial · Bacem SAIDANE» con sus 6 comentarios; TOMOCA, las del 01-09 y 22-09 (la del 23-11 no está en la copia); segunda pasada, 0.
+- Producción (BC252), 02-12-2026: publicada la 26.12.2.1 por el canal dev (tag v26.12.2.1). Simular y ejecución: Manviel 34 traspasadas, Pharma 12 y 2 sin empresa sin tocar (movimientos 66 y 142), ninguna a revisar. Por SQL después: 0 interacciones a persona con empresa, mismos movimientos (227 y 248), 34 y 12 descripciones con « · persona». MARGAFRIQUE: la visita del 22-07-2026 «Visita presencial · Bacem SAIDANE» con sus 6 comentarios. SPA TOMOCA LABELLE: 01-09, 22-09 y 23-11 (la del 23-11 ya estaba grabada a la empresa). Segunda pasada, 0 en las dos.
 
 ## Historial
 - 2026-12-02 Claude Code: ficha creada desde la sesión de la incidencia «Visitas que desaparecen en el CRM».
@@ -92,3 +95,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - 2026-12-02 Claude Code: pruebas 3 a 5 en BC25_DESARROLLO sin Simular: Manviel 34 traspasadas, Pharma 4 y 2 sin empresa; por SQL 0 a persona con empresa y mismos movimientos; MARGAFRIQUE y TOMOCA comprobadas en la ficha del contacto y por SQL; la segunda pasada no encuentra nada.
 - 2026-12-02 Claude Code: con el sí de Daniel, push de master y publicada la 26.12.2.1 en producción (BC252) por el canal dev, como la 00007 (antes 26.11.26.1); tag v26.12.2.1. Por SQL antes de lanzar: Manviel 227 movimientos, 34 a persona con empresa; Pharma 248, 12.
 - 2026-12-02 Claude Code: prueba 6, Simular en producción: Manviel 34 a traspasar, 0 a revisar; Pharma 12 a traspasar, 0 a revisar, 2 sin empresa. Por SQL, misma huella antes y después: no grabó nada.
+- 2026-12-02 Claude Code: con el sí de Daniel, ejecutado sin Simular en producción (BC252): Manviel 34 y Pharma 12 traspasadas, 2 sin empresa sin tocar. Comprobado por SQL y con la segunda pasada (0). Estado `desplegado`.
