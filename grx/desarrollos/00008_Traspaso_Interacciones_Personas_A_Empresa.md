@@ -79,7 +79,9 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 (Claude Code) Qué se hizo distinto de lo previsto y por qué.
 
 ## Resultado
-(Claude Code) Qué quedó hecho, objetos finales, cómo se probó.
+- `TraspasarInteraccionesAEmpresa(Simular)` en la `Codeunit 50089 "GRX Main"`, con `RecorrerInteraccionesAPersona` (dos pasadas: cuenta y luego anota y graba si no hay nada que revisar), `AnotarInteraccionesSinEmpresa` y `ClaveInteraccion`. El `Report 50025 "GRX Fix"` lo llama en `OnPreReport`. Sin objetos ni campos nuevos. Versión 26.12.2.1.
+- Excel: una fila por interacción con tabla, «Mov. N · fecha · vendedor», «Contacto / Descripción», contacto y descripción anteriores y nuevos, y resultado («Traspasada», «Se traspasaría», «Revisar: …», «Sin empresa, no se toca»); al final, una fila de total.
+- Probado en BC25_DESARROLLO el 02-12-2026 (pruebas 1 a 5): Simular sin cambios en SQL; ejecución en Manviel 34 y en Pharma 4 (la copia no tiene las de Pedro de octubre y noviembre), 2 sin empresa sin tocar; después, 0 interacciones a persona con empresa y los mismos movimientos (208 y 220); MARGAFRIQUE muestra la visita del 22-07-2026 «Visita presencial · Bacem SAIDANE» con sus 6 comentarios; TOMOCA, las del 01-09 y 22-09 (la del 23-11 no está en la copia); segunda pasada, 0.
 
 ## Historial
 - 2026-12-02 Claude Code: ficha creada desde la sesión de la incidencia «Visitas que desaparecen en el CRM».
@@ -87,3 +89,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - 2026-12-02 Claude Code: publicada la 26.12.2.1 en BC25_DESARROLLO. Antes de probar, por SQL en BC25_DESARROLLO: Enteco_Manviel 208 movimientos, 34 grabados a una persona con empresa; Enteco_Pharma 220 movimientos, 4 a una persona con empresa y 2 sin empresa (la copia es anterior a las de Pedro de octubre y noviembre).
 - 2026-12-02 Claude Code: Daniel decide traspasar las 46 interacciones, no solo las 31 de Joss.
 - 2026-12-02 Claude Code: pruebas 1 y 2 en BC25_DESARROLLO con Simular. Manviel: 34 a traspasar, 0 a revisar, 0 sin empresa. Pharma: 4 a traspasar (la copia no tiene las de Pedro de octubre y noviembre), 0 a revisar, 2 sin empresa. Por SQL, mismo número de movimientos (208 y 220) y misma huella de nº de movimiento, contacto, empresa y descripción antes y después: Simular no grabó nada. El Excel se revisa en la ejecución real, porque el navegador de la sesión no guarda la descarga.
+- 2026-12-02 Claude Code: pruebas 3 a 5 en BC25_DESARROLLO sin Simular: Manviel 34 traspasadas, Pharma 4 y 2 sin empresa; por SQL 0 a persona con empresa y mismos movimientos; MARGAFRIQUE y TOMOCA comprobadas en la ficha del contacto y por SQL; la segunda pasada no encuentra nada.
