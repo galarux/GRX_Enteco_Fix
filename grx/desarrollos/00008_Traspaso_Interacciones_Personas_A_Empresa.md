@@ -3,12 +3,13 @@ id: 00008
 titulo: "CRM: pasar a su empresa las interacciones grabadas a una persona (Pharma y Manviel), con el nombre de la persona en la descripción"
 repo: GRX_Enteco_Fix
 rama: master
-estado: en desarrollo
+estado: en pruebas
 modo: conversada
 creado: 2026-12-02
 modificado: 2026-12-02
 proyecto: ENTECO CRM Fase 2
-commits: []
+commits:
+  - "2026-12-02 882782f [00008] Traspaso a la empresa de las interacciones grabadas a una persona; versión 26.12.2.1"
 ---
 
 ## Objetivo
@@ -83,3 +84,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 ## Historial
 - 2026-12-02 Claude Code: ficha creada desde la sesión de la incidencia «Visitas que desaparecen en el CRM».
 - 2026-12-02 Claude Code: implementado `TraspasarInteraccionesAEmpresa` en la codeunit 50089 y el report 50025 lo llama; compila sin warnings nuevos de CodeCop. Versión 26.12.2.1.
+- 2026-12-02 Claude Code: publicada la 26.12.2.1 en BC25_DESARROLLO. Antes de probar, por SQL en BC25_DESARROLLO: Enteco_Manviel 208 movimientos, 34 grabados a una persona con empresa; Enteco_Pharma 220 movimientos, 4 a una persona con empresa y 2 sin empresa (la copia es anterior a las de Pedro de octubre y noviembre).
