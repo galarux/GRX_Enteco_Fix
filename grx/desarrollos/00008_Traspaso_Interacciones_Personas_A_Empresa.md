@@ -77,7 +77,7 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 ## Después
 - Publicar con la skill `accion-publicar-extension-bc` (producción solo desde `master`) y lanzarlo en producción con el sí de Daniel, primero con Simular.
 - Contestar a Joss (lo hace Daniel desde la sesión de la incidencia, que tiene el texto preparado) cuando esté hecho en producción.
-- Ficha aparte en MigracionBC para que no vuelva a pasar: el asistente de interacciones (Page 50114) graba siempre a la empresa, con la persona en la descripción.
+- Ficha aparte en MigracionBC para que no vuelva a pasar: creada el 02-12-2026, la 00031 (Interacciones siempre a la empresa).
 - Las 2 de Pharma sin empresa (LARDJANE SPA y SANICO): corregir el tipo del contacto, fuera de esta ficha.
 - Al revisar salió que P.CID (Pedro Cid) tiene el vendedor 144, el de Joss, en Enteco_Extremadura, Enteco_Gestión y Grupo_Enteco. Es configuración, no de esta ficha.
 - Decidido por Daniel el 02-12-2026: se traspasan las 46, no solo las 31 de Joss, porque la regla vale para todos los comerciales.
@@ -103,3 +103,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - 2026-12-02 Claude Code: con el sí de Daniel, push de master y publicada la 26.12.2.1 en producción (BC252) por el canal dev, como la 00007 (antes 26.11.26.1); tag v26.12.2.1. Por SQL antes de lanzar: Manviel 227 movimientos, 34 a persona con empresa; Pharma 248, 12.
 - 2026-12-02 Claude Code: prueba 6, Simular en producción: Manviel 34 a traspasar, 0 a revisar; Pharma 12 a traspasar, 0 a revisar, 2 sin empresa. Por SQL, misma huella antes y después: no grabó nada.
 - 2026-12-02 Claude Code: con el sí de Daniel, ejecutado sin Simular en producción (BC252): Manviel 34 y Pharma 12 traspasadas, 2 sin empresa sin tocar. Comprobado por SQL y con la segunda pasada (0). Estado `desplegado`.
+- 2026-12-02 Claude Code: destilado a «ENTECO CRM» (interacciones siempre a la empresa) y creada la ficha 00031 de MigracionBC para que no vuelva a pasar.
