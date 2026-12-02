@@ -1381,6 +1381,111 @@ codeunit 50089 "GRX Main"
         exit(3);
     end;
 
+    // Ficha 00008. Pasa a su empresa las interacciones grabadas a una persona de la empresa, con el
+    // nombre de la persona al final de la descripción, para que salgan en la ficha del contacto. Trabaja
+    // en la empresa en la que se lanza. Todo o nada: si alguna sale «revisar», no graba ninguna. Las de
+    // contactos Persona sin empresa no se tocan. Graba con Modify(false) para no resincronizar con Oracle.
+    procedure TraspasarInteraccionesAEmpresa(Simular: Boolean)
+    var
+        NumTraspasar: Integer;
+        NumRevisarInter: Integer;
+        NumSinEmpresa: Integer;
+        Mensaje: Text;
+    begin
+        IniciarResultado(Simular);
+
+        // Primera pasada: solo cuenta. Segunda: anota en el Excel y, si no hay nada que revisar y no es
+        // Simular, graba.
+        RecorrerInteraccionesAPersona(true, false, NumTraspasar, NumRevisarInter);
+        RecorrerInteraccionesAPersona(false, NumRevisarInter = 0, NumTraspasar, NumRevisarInter);
+        NumSinEmpresa := AnotarInteraccionesSinEmpresa();
+
+        AnadirResultado(TablaInteraccionTxt, CompanyName(), TotalTxt, '',
+            StrSubstNo(InteraccionesTotalTxt, NumTraspasar, NumRevisarInter, NumSinEmpresa), TotalTxt);
+        if NumRevisarInter = 0 then
+            Mensaje := StrSubstNo(InteraccionesResumenMsg, ModoTxt(), CompanyName(), NumTraspasar, NumSinEmpresa)
+        else
+            Mensaje := StrSubstNo(InteraccionesRevisarMsg, ModoTxt(), CompanyName(), NumRevisarInter);
+        ExportarResultado('GRX Fix Interacciones');
+        Message(Mensaje);
+    end;
+
+    local procedure RecorrerInteraccionesAPersona(SoloContar: Boolean; Grabar: Boolean; var NumTraspasar: Integer; var NumRevisarInter: Integer)
+    var
+        InteractionLogEntry: Record "Interaction Log Entry";
+        Persona: Record Contact;
+        DescripcionNueva: Text[100];
+        ContactoAnterior: Code[20];
+        DescripcionAnterior: Text[100];
+        Resultado: Text;
+    begin
+        NumTraspasar := 0;
+        NumRevisarInter := 0;
+        InteractionLogEntry.SetFilter("Contact Company No.", '<>%1', '');
+        if not InteractionLogEntry.FindSet(Grabar and not SimularActivo) then
+            exit;
+        repeat
+            if InteractionLogEntry."Contact No." <> InteractionLogEntry."Contact Company No." then begin
+                ContactoAnterior := InteractionLogEntry."Contact No.";
+                DescripcionAnterior := InteractionLogEntry.Description;
+                DescripcionNueva := '';
+                if not Persona.Get(InteractionLogEntry."Contact No.") then
+                    Resultado := RevisarNoExisteTxt
+                else
+                    if Persona.Type <> Persona.Type::Person then
+                        Resultado := RevisarNoPersonaTxt
+                    else
+                        if Persona."Company No." <> InteractionLogEntry."Contact Company No." then
+                            Resultado := StrSubstNo(RevisarOtraEmpresaTxt, Persona."Company No.")
+                        else begin
+                            Resultado := '';
+                            DescripcionNueva := CopyStr(InteractionLogEntry.Description + SeparadorPersonaTxt + Persona.Name, 1, MaxStrLen(DescripcionNueva));
+                        end;
+
+                if Resultado = '' then
+                    NumTraspasar += 1
+                else
+                    NumRevisarInter += 1;
+
+                if not SoloContar then begin
+                    if Resultado = '' then
+                        if not Grabar then
+                            Resultado := SinCambiarInteraccionTxt
+                        else
+                            if SimularActivo then
+                                Resultado := SeTraspasariaTxt
+                            else begin
+                                InteractionLogEntry."Contact No." := InteractionLogEntry."Contact Company No.";
+                                InteractionLogEntry.Description := DescripcionNueva;
+                                InteractionLogEntry.Modify(false);
+                                Resultado := TraspasadaTxt;
+                            end;
+                    AnadirResultado(TablaInteraccionTxt, ClaveInteraccion(InteractionLogEntry), CampoInteraccionTxt,
+                        StrSubstNo(DosValoresTxt, ContactoAnterior, DescripcionAnterior),
+                        StrSubstNo(DosValoresTxt, InteractionLogEntry."Contact Company No.", DescripcionNueva), Resultado);
+                end;
+            end;
+        until InteractionLogEntry.Next() = 0;
+    end;
+
+    local procedure AnotarInteraccionesSinEmpresa() NumSinEmpresa: Integer
+    var
+        InteractionLogEntry: Record "Interaction Log Entry";
+    begin
+        InteractionLogEntry.SetRange("Contact Company No.", '');
+        if InteractionLogEntry.FindSet() then
+            repeat
+                AnadirResultado(TablaInteraccionTxt, ClaveInteraccion(InteractionLogEntry), CampoInteraccionTxt,
+                    StrSubstNo(DosValoresTxt, InteractionLogEntry."Contact No.", InteractionLogEntry.Description), '', SinEmpresaTxt);
+                NumSinEmpresa += 1;
+            until InteractionLogEntry.Next() = 0;
+    end;
+
+    local procedure ClaveInteraccion(InteractionLogEntry: Record "Interaction Log Entry"): Text
+    begin
+        exit(StrSubstNo(ClaveInteraccionTxt, InteractionLogEntry."Entry No.", InteractionLogEntry.Date, InteractionLogEntry."Salesperson Code"));
+    end;
+
     local procedure IniciarResultado(Simular: Boolean)
     begin
         SimularActivo := Simular;
@@ -1547,4 +1652,18 @@ codeunit 50089 "GRX Main"
         ClaveEstructuraTxt: Label '%1 %2 / %3 / %4 / F%5 S%6', Locked = true;
         ClaveLineaOTTxt: Label '%1 %2 / %3 / F%4 S%5', Locked = true;
         ClaveComponenteTxt: Label '%1 %2 / %3 / %4 / %5', Locked = true;
+        TablaInteraccionTxt: Label '5065 Interaction Log Entry', Locked = true;
+        ClaveInteraccionTxt: Label 'Mov. %1 · %2 · vendedor %3', Comment = '%1 = Nº de movimiento, %2 = fecha, %3 = vendedor';
+        CampoInteraccionTxt: Label 'Contacto / Descripción';
+        SeparadorPersonaTxt: Label ' · ', Locked = true;
+        TraspasadaTxt: Label 'Traspasada';
+        SeTraspasariaTxt: Label 'Se traspasaría';
+        SinCambiarInteraccionTxt: Label 'Sin cambiar: hay interacciones que revisar en la empresa';
+        SinEmpresaTxt: Label 'Sin empresa, no se toca';
+        RevisarNoExisteTxt: Label 'Revisar: el contacto no existe';
+        RevisarNoPersonaTxt: Label 'Revisar: el contacto no es de tipo Persona';
+        RevisarOtraEmpresaTxt: Label 'Revisar: la persona es ahora de la empresa %1', Comment = '%1 = empresa actual de la persona';
+        InteraccionesTotalTxt: Label 'A traspasar %1, revisar %2, sin empresa %3', Comment = '%1 = a traspasar, %2 = a revisar, %3 = sin empresa';
+        InteraccionesResumenMsg: Label '%1. %2: interacciones traspasadas a la empresa %3; sin empresa, no se tocan, %4.', Comment = '%1 = Simulación o Ejecución, %2 = empresa, %3 = traspasadas, %4 = sin empresa';
+        InteraccionesRevisarMsg: Label '%1. %2: hay %3 interacciones que revisar, no se ha tocado nada. Mira el Excel.', Comment = '%1 = Simulación o Ejecución, %2 = empresa, %3 = a revisar';
 }
