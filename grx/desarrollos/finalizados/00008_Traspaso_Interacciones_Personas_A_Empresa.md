@@ -3,12 +3,15 @@ id: 00008
 titulo: "CRM: pasar a su empresa las interacciones grabadas a una persona (Pharma y Manviel), con el nombre de la persona en la descripción"
 repo: GRX_Enteco_Fix
 rama: master
-estado: desplegado
+estado: finalizado
 modo: conversada
 creado: 2026-12-02
 modificado: 2026-12-02
 proyecto: ENTECO CRM Fase 2
 commits:
+  - "2026-12-02 9a73634 [00008] Ficha: finalizada y movida a finalizados"
+  - "2026-12-02 3850fe4 [00008] Ficha: destilada; ficha 00031 de MigracionBC creada"
+  - "2026-12-02 f1de6c8 [00008] Ficha: commits al día"
   - "2026-12-02 fd2811b [00008] Ficha: ejecutado en producción, desplegado"
   - "2026-12-02 bf07311 [00008] Ficha: Simular en producción"
   - "2026-12-02 7796647 [00008] Ficha: publicada la 26.12.2.1 en producción"
@@ -104,3 +107,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - 2026-12-02 Claude Code: prueba 6, Simular en producción: Manviel 34 a traspasar, 0 a revisar; Pharma 12 a traspasar, 0 a revisar, 2 sin empresa. Por SQL, misma huella antes y después: no grabó nada.
 - 2026-12-02 Claude Code: con el sí de Daniel, ejecutado sin Simular en producción (BC252): Manviel 34 y Pharma 12 traspasadas, 2 sin empresa sin tocar. Comprobado por SQL y con la segunda pasada (0). Estado `desplegado`.
 - 2026-12-02 Claude Code: destilado a «ENTECO CRM» (interacciones siempre a la empresa) y creada la ficha 00031 de MigracionBC para que no vuelva a pasar.
+- 2026-12-02 Claude Code: finalizada por Daniel (destilada antes a «ENTECO CRM»); movida a finalizados/.
