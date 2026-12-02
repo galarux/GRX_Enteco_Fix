@@ -9,6 +9,13 @@ creado: 2026-12-02
 modificado: 2026-12-02
 proyecto: ENTECO CRM Fase 2
 commits:
+  - "2026-12-02 fd2811b [00008] Ficha: ejecutado en producción, desplegado"
+  - "2026-12-02 bf07311 [00008] Ficha: Simular en producción"
+  - "2026-12-02 7796647 [00008] Ficha: publicada la 26.12.2.1 en producción"
+  - "2026-12-02 7b70aae [00008] Ficha: pruebas 3 a 5 en BC25_DESARROLLO"
+  - "2026-12-02 2a24436 [00008] Ficha: pruebas con Simular en BC25_DESARROLLO"
+  - "2026-12-02 3ae5347 [00008] Ficha: se traspasan las 46 interacciones"
+  - "2026-12-02 2b8d378 [00008] Ficha: publicada la 26.12.2.1 en BC25_DESARROLLO, en pruebas"
   - "2026-12-02 882782f [00008] Traspaso a la empresa de las interacciones grabadas a una persona; versión 26.12.2.1"
 ---
 
