@@ -73,7 +73,7 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - Ficha aparte en MigracionBC para que no vuelva a pasar: el asistente de interacciones (Page 50114) graba siempre a la empresa, con la persona en la descripción.
 - Las 2 de Pharma sin empresa (LARDJANE SPA y SANICO): corregir el tipo del contacto, fuera de esta ficha.
 - Al revisar salió que P.CID (Pedro Cid) tiene el vendedor 144, el de Joss, en Enteco_Extremadura, Enteco_Gestión y Grupo_Enteco. Es configuración, no de esta ficha.
-- Punto a decidir antes de ejecutar en producción: si se traspasan las 46 o solo las 31 de Joss. Por defecto, las 46, porque la regla vale para todos los comerciales.
+- Decidido por Daniel el 02-12-2026: se traspasan las 46, no solo las 31 de Joss, porque la regla vale para todos los comerciales.
 
 ## Desviaciones del plan
 (Claude Code) Qué se hizo distinto de lo previsto y por qué.
@@ -85,3 +85,4 @@ En `BC25_DESARROLLO` (PRE) o `BC25_INCIDENCIAS`, si su copia de producción ya t
 - 2026-12-02 Claude Code: ficha creada desde la sesión de la incidencia «Visitas que desaparecen en el CRM».
 - 2026-12-02 Claude Code: implementado `TraspasarInteraccionesAEmpresa` en la codeunit 50089 y el report 50025 lo llama; compila sin warnings nuevos de CodeCop. Versión 26.12.2.1.
 - 2026-12-02 Claude Code: publicada la 26.12.2.1 en BC25_DESARROLLO. Antes de probar, por SQL en BC25_DESARROLLO: Enteco_Manviel 208 movimientos, 34 grabados a una persona con empresa; Enteco_Pharma 220 movimientos, 4 a una persona con empresa y 2 sin empresa (la copia es anterior a las de Pedro de octubre y noviembre).
+- 2026-12-02 Claude Code: Daniel decide traspasar las 46 interacciones, no solo las 31 de Joss.
